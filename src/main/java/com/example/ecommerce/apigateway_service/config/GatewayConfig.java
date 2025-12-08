@@ -17,7 +17,10 @@ public class GatewayConfig {
         return builder.routes()
                 .route("auth-service", r -> r
                         .path("/api/v1/auth/**")
-                        .uri("http://localhost:8080")) // Auth Service
+                        .uri("http://localhost:8080"))// Auth Service
+                .route("catalog-service", r -> r
+                        .path("/api/v1/product/**")
+                        .uri("http://localhost:8081"))// Product Service
                 .build();
     }
 
